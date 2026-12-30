@@ -4,7 +4,10 @@ import os
 # Markdown and PDF Handling
 import markdown
 import markdown2
-from weasyprint import HTML
+try:
+    from weasyprint import HTML
+except Exception:  # Windows: WeasyPrint needs GTK system libraries; optional here
+    HTML = None
 import pdfkit
 
 # Utility and System Libraries
